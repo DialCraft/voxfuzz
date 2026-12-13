@@ -1,0 +1,34 @@
+{
+  "origin": "Synthetic formant speech, original fictional English dialogue. No human recordings.",
+  "generator": "eSpeak NG 1.52.0",
+  "loader_version": "0.2.4",
+  "language": "en",
+  "license": "Apache-2.0 for the original scripts and generated fixtures. Engine not bundled.",
+  "clips": {
+    "request": {
+      "text": "Please book a visit for Tuesday at ten.",
+      "voice": "en-us",
+      "sha256": "3373e53be50f9b2f2f93898c8dd5e432db94a72c06304deb5b0c20b2ca1379bf"
+    },
+    "repeat": {
+      "text": "Sorry, I missed that. Could you book Tuesday at ten?",
+      "voice": "en-us",
+      "sha256": "389dd8ff4d9cc0ecb7a0302edffd74b1bab491a2ddafbb3ee7c97e21435e5840"
+    },
+    "confirmation": {
+      "text": "Your visit is booked for Tuesday at ten.",
+      "voice": "en",
+      "sha256": "d0b92e9d9b4a4c0de65ef9f49825082ab0130b6f27e4c41d4723b93df519c76c"
+    },
+    "denied": {
+      "text": "Please complete verification before booking a visit.",
+      "voice": "en",
+      "sha256": "198ca23ffe6a1dc048f1dd16e1eff895bbe28ce2b775a73d94d0e444826fcb9a"
+    },
+    "background": {
+      "text": "The front desk is on the left.",
+      "voice": "en-us",
+      "sha256": "02152b7231407656c62e512b73e4477e3b972e4ab196c6dfe360744f36a76714"
+    }
+  }
+}

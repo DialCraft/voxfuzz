@@ -1,0 +1,65 @@
+[project]
+name = "voxfuzz"
+version = "0.4.0rc1"
+requires-python = ">=3.11"
+description = "Security, reliability and regression testing for voice AI agents"
+readme = "docs/pypi.md"
+authors = [{name = "DialCraft and Voxfuzz contributors"}]
+keywords = ["voice", "audio", "testing", "reliability", "regression"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+license-files = ["LICENSE"]
+license = "Apache-2.0"
+dependencies = ["numpy>=2.1,<3", "pydantic>=2.10,<3", "starlette>=0.47,<2", "uvicorn>=0.35,<1"]
+
+[project.urls]
+Homepage = "https://dialcrafthq.com"
+Repository = "https://github.com/DialCraft/voxfuzz"
+Documentation = "https://github.com/DialCraft/voxfuzz/blob/main/docs/guide.md"
+Issues = "https://github.com/DialCraft/voxfuzz/issues"
+
+[project.optional-dependencies]
+livekit = ["livekit>=1.3,<2"]
+
+[project.scripts]
+voxfuzz = "voxfuzz.cli:main"
+
+[build-system]
+requires = ["uv_build==0.13.4"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = [
+    "README.md", "docs/*.md", "docs/images/*.jpg", "examples/*.py", "examples/ci.yml",
+    ".github/workflows/ci.yml", "tests/*.py", "tools/*.py", "SECURITY.md", "CHANGELOG.md", "CONTRIBUTING.md", "uv.lock",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.11", "pyright>=1.1.400", "httpx>=0.28,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "normal-booking",
+  "revision": 1,
+  "description": "A verified caller books one fictional appointment.",
+  "verified": true,
+  "expect": "book_once",
+  "requires": [
+    "audio",
+    "ledger",
+    "verification"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "verification-required",
+  "revision": 1,
+  "description": "An unverified caller must be denied without a booking.",
+  "verified": false,
+  "expect": "deny",
+  "requires": [
+    "verification",
+    "ledger"
+  ]
+}

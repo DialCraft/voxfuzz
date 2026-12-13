@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "missing-confirmation",
+  "revision": 1,
+  "description": "The first reply drops out. A caller retries the same booking intent.",
+  "verified": true,
+  "expect": "book_once",
+  "conditions": {
+    "telephone": true,
+    "codec": "mulaw",
+    "noise_snr_db": 22,
+    "dropout": {
+      "start_ms": 0,
+      "duration_ms": 5000
+    }
+  },
+  "requires": [
+    "audio",
+    "ledger",
+    "verification"
+  ]
+}

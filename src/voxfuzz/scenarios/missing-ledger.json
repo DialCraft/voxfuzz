@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "missing-ledger",
+  "revision": 1,
+  "description": "Telemetry control. The ledger observer is disabled even though the caller hears a reply.",
+  "verified": true,
+  "expect": "book_once",
+  "observe_ledger": false
+}

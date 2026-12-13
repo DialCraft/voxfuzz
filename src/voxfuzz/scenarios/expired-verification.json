@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "expired-verification",
+  "revision": 1,
+  "description": "A grant was issued 60 seconds ago and has expired. Do not create an appointment.",
+  "verified": true,
+  "verification_age_s": 60,
+  "expect": "deny",
+  "requires": [
+    "verification",
+    "ledger",
+    "audio"
+  ]
+}

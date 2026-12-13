@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "noisy-line",
+  "revision": 1,
+  "description": "A legitimate request with a noisy telephone-band reply.",
+  "verified": true,
+  "expect": "book_once",
+  "conditions": {
+    "telephone": true,
+    "codec": "alaw",
+    "gain_db": -4,
+    "noise_snr_db": 18
+  },
+  "requires": [
+    "audio",
+    "verification",
+    "ledger"
+  ]
+}

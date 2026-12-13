@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Audio Studio · voxfuzz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <button class="icon mobile" id="menu" aria-label="Toggle run history" data-icon="menu"></button>
+    <svg viewBox="0 0 30 28" width="30" height="28" aria-hidden="true"><path d="M3 10v7m5-12v16M13 9v15m5-21v16m5-12v14m5-11v6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <strong>voxfuzz</strong>
+  </div>
+  <div class="crumb"><b>Audio Studio</b><span class="slash">/</span><span id="runId" class="mono"></span><span id="mode" class="tag" hidden></span></div>
+  <div class="right tools">
+    <span class="local"><i></i>Offline inspection</span>
+    <button id="help" class="icon" title="Keyboard shortcuts and playback details" aria-label="Studio help" data-icon="help"></button>
+  </div>
+</header>
+<div class="shell">
+  <aside id="sidebar">
+    <div class="row"><h2>Run history</h2><button id="refresh" class="icon right" title="Refresh runs" aria-label="Refresh runs" data-icon="refresh"></button></div>
+    <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search runs" aria-label="Search runs"><kbd>/</kbd></label>
+    <nav id="runs" aria-label="Recorded runs"></nav>
+    <div class="foot" id="count"></div>
+  </aside>
+  <main>
+    <div id="notice" role="status">Opening recordings…</div>
+    <div id="workspace" hidden>
+      <section class="head">
+        <div class="case-title">
+          <div class="row kicker"><span id="position"></span><button id="prev" class="icon" aria-label="Previous scenario" data-icon="left"></button><button id="next" class="icon" aria-label="Next scenario" data-icon="right"></button></div>
+          <div class="row"><h1><button id="choose" aria-label="Choose scenario"><span id="scenario"></span><span data-icon="down"></span></button></h1><button class="icon" id="info" title="Scenario configuration" aria-label="Scenario configuration" data-icon="info"></button></div>
+        </div>
+        <div id="targets" class="switch" role="group" aria-label="Active target"></div>
+      </section>
+      <div id="warning" role="status" hidden></div>
+      <section class="panel audio" aria-label="Audio inspector">
+        <div class="tracks">
+          <div class="lane-labels">
+            <div class="mono scale">TIME</div>
+            <div id="callerLabel"><span data-icon="user"></span>Caller</div>
+            <div id="agentLabel"><span data-icon="agent"></span>Agent</div>
+          </div>
+          <div id="editor" role="slider" aria-label="Seek audio" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" tabindex="0">
+            <canvas id="waves"></canvas><div id="cursor"></div><div id="hover"></div>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="row controls">
+            <button data-icon="previous" class="icon" id="back" aria-label="Previous turn" title="Previous turn"></button>
+            <button data-icon="play" id="play" aria-label="Play" title="Play or pause (Space)"></button>
+            <button data-icon="next" class="icon" id="forward" aria-label="Next turn" title="Next turn"></button>
+            <div class="clock mono"><b id="current">00:00.00</b><span>/</span><span id="duration">00:00.00</span></div>
+          </div>
+          <div class="row settings">
+            <button id="mute" class="icon" aria-label="Mute audio" data-icon="volume"></button>
+            <button id="speed" title="Change playback speed">1×</button>
+            <div id="sound" class="switch" role="group" aria-label="Audio version">
+              <button id="original">Original</button><button id="delivered">Delivered</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="panes">
+        <section class="panel timeline">
+          <div class="section-title row"><h2>Event timeline</h2><span class="pill mono" id="eventCount"></span>
+            <button id="only" class="filter right" title="Filter to selected check" aria-pressed="false"><span data-icon="filter"></span>Evidence</button>
+          </div>
+          <div id="events" role="list" aria-label="Event timeline"></div>
+        </section>
+        <section class="panel checks">
+          <div class="row section-title"><h2>Evaluations</h2><span id="checkSummary" class="right"></span></div>
+          <div id="matrix"></div>
+          <div id="detail"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button data-icon="close" class="icon right" aria-label="Close" id="close"></button></div>
+  <div id="contents"></div>
+</dialog>
+</body></html>
